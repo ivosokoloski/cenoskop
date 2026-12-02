@@ -10,7 +10,8 @@ Compares a user's fiscal receipt with the official daily price lists of Macedoni
 
 ## Commands
 
-- Backend (from `backend/`): `./mvnw verify` (needs Docker for Testcontainers).
+- Backend (from `backend/`): `./mvnw test` (unit tests, no Docker), `./mvnw verify` (+ `*IT` integration tests with Testcontainers and `spotless:check`; needs Docker), `./mvnw spotless:apply` (format).
+- Test naming: `*Test` = unit (Surefire), `*IT` = integration (Failsafe). Anything needing Spring or a database is `*IT`.
 - Frontend (from `frontend/`): `pnpm install`, `pnpm dev`, `pnpm lint`, `pnpm build`.
 
 ## Rules

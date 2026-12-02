@@ -1,0 +1,5 @@
+# Fast checks only (docs/plan.md, step 8). Integration tests (*IT) and E2E run in CI.
+set -e
+(cd backend && ./mvnw -q spotless:check test)
+pnpm --dir frontend exec tsc -b
+pnpm --dir frontend lint
