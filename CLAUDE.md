@@ -24,6 +24,13 @@ Compares a user's fiscal receipt with the official daily price lists of Macedoni
 - Errors: `ProblemDetail` with a stable `code`. Another user's resource returns 404, not 403.
 - Ask before adding a dependency. Ask before each larger step.
 
+## Decisions and documentation
+
+- Изворот на вистината се docs/plan.md и docs/adr/. Пред секоја поголема задача прочитај го делот од планот што се однесува на неа.
+- Секоја нова или сменета одлука (технологија, шема на база, API, структура, инфраструктура) се запишува во истиот PR: нов ADR во docs/adr/ (контекст, одлука, зошто, алтернативи) и, ако е потребно, ажуриран docs/plan.md.
+- Ако задачата бара нешто што е во спротивност со планот, застани и прашај ме пред да го смениш.
+- На крајот на секој PR, во описот наведи дали има нова одлука и каде е запишана.
+
 ## Working mode (Learning)
 
 The owner writes most of the code. For each new pattern Claude explains it and writes one first example with comments; the owner writes the similar ones; Claude reviews and gives guidance, not finished solutions. Claude takes over repetitive work only when the owner says so.
