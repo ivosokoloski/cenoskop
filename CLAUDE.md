@@ -1,0 +1,29 @@
+# Cenoskop
+
+Compares a user's fiscal receipt with the official daily price lists of Macedonian supermarkets. Portfolio project; every part must be explainable by the owner in an interview. The single source of truth is `docs/plan.md` (Macedonian). Read it before non-trivial work and update it before code when a decision changes.
+
+## Layout
+
+- `backend/` Spring Boot 4, Java 25, Maven (`mvnw`). Package `com.cenoskop`: `core/` (infrastructure), `modules/` (catalog, scraping, receipts, matching, users), `shared/` (pure functions).
+- `frontend/` Vite, React, TypeScript, pnpm. `src/`: `app/`, `features/`, `shared/`, `test/`.
+- `infra/` docker-compose and Azure scripts. `docs/adr/` decisions. `docs/eval/` eval reports.
+
+## Commands
+
+- Backend (from `backend/`): `./mvnw verify` (needs Docker for Testcontainers).
+- Frontend (from `frontend/`): `pnpm install`, `pnpm dev`, `pnpm lint`, `pnpm build`.
+
+## Rules
+
+- Language: code, comments, commits, PRs and README in English. UI is MK + EN. Plans in Macedonian.
+- Git: trunk-based. Every step is a short branch (`feat/...`, `fix/...`, `chore/...`) and a PR with squash merge. Never push to `main`. Conventional Commits (`feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `ci`, `perf`, `db`). Never use `--no-verify`.
+- Tests are written in the same PR as the code. Real Postgres via Testcontainers (image `pgvector/pgvector`), never H2. The LLM is always faked in normal tests. Never use `Thread.sleep` (use Awaitility). Never disable or delete a test to make a build pass.
+- Architecture: dependencies go `modules -> core -> shared`, never back. A module is used by others only through its Facade. Classes are package-private unless they are the module's public API. `domain/` is pure Java (no Spring, no DB); business rules live there.
+- Money: `NUMERIC(12,2)` and `BigDecimal`, never `double`; JSON money is a string.
+- Database: schema changes only through a Flyway migration. SQL uses parameters only.
+- Errors: `ProblemDetail` with a stable `code`. Another user's resource returns 404, not 403.
+- Ask before adding a dependency. Ask before each larger step.
+
+## Working mode (Learning)
+
+The owner writes most of the code. For each new pattern Claude explains it and writes one first example with comments; the owner writes the similar ones; Claude reviews and gives guidance, not finished solutions. Claude takes over repetitive work only when the owner says so.
