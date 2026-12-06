@@ -1,0 +1,45 @@
+# Local development services (docs/plan.md, steps 9 and 10).
+# Start: docker compose -f infra/docker-compose.yml up -d
+name: cenoskop
+
+services:
+  azurite:
+    # Local stand-in for Azure Blob Storage, so development needs no cloud account.
+    image: mcr.microsoft.com/azure-storage/azurite:3.38.0
+    # Only the blob service, writing to /data.
+    command: ['azurite-blob', '--blobHost', '0.0.0.0', '--location', '/data']
+    ports:
+      - '127.0.0.1:10000:10000'
+    volumes:
+      - azurite-data:/data
+
+  postgres:
+    # Postgres with the pgvector extension already installed (decision 15).
+    # Pin the major version: "latest" could change the data format under our feet.
+    image: pgvector/pgvector:pg18
+
+    environment:
+      # Local-only credentials. Real secrets never go into git (Key Vault on Azure).
+      POSTGRES_DB: cenoskop
+      POSTGRES_USER: cenoskop
+      POSTGRES_PASSWORD: cenoskop
+
+    ports:
+      # "host:container". 127.0.0.1 keeps the database invisible to the rest of the network.
+      - '127.0.0.1:5432:5432'
+
+    volumes:
+      # Named volume: data survives `docker compose down` (but not `down -v`).
+      # Since Postgres 18 the mount point is /var/lib/postgresql, not .../data.
+      - postgres-data:/var/lib/postgresql
+
+    healthcheck:
+      # "Container started" is not "database ready". Others can wait for this check.
+      test: ['CMD-SHELL', 'pg_isready -U cenoskop -d cenoskop']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
+  azurite-data:

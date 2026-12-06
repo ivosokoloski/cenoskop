@@ -81,7 +81,7 @@ Nov 28, 2026 · @Ivo
 | # | Одлука | Причина |
 | --- | --- | --- |
 | 16 | Рачното поставување на Azure се запишува како `az` скрипта во `infra/` за повторување (M0) | Инфраструктурата да може да се обнови без паметење |
-| 15 | Testcontainers и docker-compose користат image `pgvector/pgvector` | Екстензијата `vector` не е во обичниот `postgres` image |
+| 15 | Testcontainers и docker-compose користат image `pgvector/pgvector:pg18` (ADR-0004) | Екстензијата `vector` не е во обичниот `postgres` image; Flyway е проверен до Postgres 18 |
 | 14 | Работиш на Windows: Docker Desktop со WSL2, мали commit-и, никогаш `--no-verify` | Лекција 2 од reuse-bundle: Testcontainers бара Docker; lint-staged паѓа со многу датотеки |
 | 13 | Monorepo: `backend/` + `frontend/` + root само за git hooks | Една PR ги менува API-то, типовите и тестовите заедно |
 | 12 | Интерфејс МК + EN; код, commit-и и README на англиски; плановите на македонски | Реални корисници во МК, стандард за портфолио |

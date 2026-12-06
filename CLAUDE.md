@@ -10,6 +10,8 @@ Compares a user's fiscal receipt with the official daily price lists of Macedoni
 
 ## Commands
 
+- Local services (from the root): `docker compose -f infra/docker-compose.yml up -d --wait` (Postgres + pgvector, Azurite); `down` stops them, `down -v` also deletes the data.
+- Run backend locally (from `backend/`): `./mvnw spring-boot:run -Dspring-boot.run.profiles=local` (quote the `-D` argument in PowerShell).
 - Backend (from `backend/`): `./mvnw test` (unit tests, no Docker), `./mvnw verify` (+ `*IT` integration tests with Testcontainers and `spotless:check`; needs Docker), `./mvnw spotless:apply` (format).
 - Test naming: `*Test` = unit (Surefire), `*IT` = integration (Failsafe). Anything needing Spring or a database is `*IT`.
 - Frontend (from `frontend/`): `pnpm install`, `pnpm dev`, `pnpm lint`, `pnpm build`.
@@ -35,3 +37,5 @@ Compares a user's fiscal receipt with the official daily price lists of Macedoni
 ## Working mode (Learning)
 
 The owner writes most of the code. For each new pattern Claude explains it and writes one first example with comments; the owner writes the similar ones; Claude reviews and gives guidance, not finished solutions. Claude takes over repetitive work only when the owner says so.
+
+The owner practices Git and testing: they run the tests, commit, push and open PRs themselves. Claude explains the steps and suggests commit and PR texts (without attribution lines), and runs these only when asked.
