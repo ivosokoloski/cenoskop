@@ -35,13 +35,11 @@ class HealthControllerIT {
                 .andExpect(jsonPath("$.database").value("OK"));
     }
 
-    // TODO (Ivo): reports_503_when_the_database_does_not_answer
     @Test
     void reports_503_when_the_database_does_not_answer() throws Exception {
         doThrow(new DataAccessResourceFailureException("down"))
                 .when(databaseHealth)
                 .check();
-        // TODO (Ivo): How to simulate a database failure? Stop the container? Use a mock?
         mockMvc.perform(get("/api/health"))
                 .andExpect(status().isServiceUnavailable())
                 .andExpect(jsonPath("$.code").value("DATABASE_UNAVAILABLE"));
