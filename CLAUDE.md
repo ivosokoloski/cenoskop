@@ -27,6 +27,17 @@ Compares a user's fiscal receipt with the official daily price lists of Macedoni
 - Errors: `ProblemDetail` with a stable `code`. Another user's resource returns 404, not 403.
 - Ask before adding a dependency. Ask before each larger step.
 
+## Code conventions
+
+- Constructor injection со private final, без @Autowired на полиња.
+- Класи од туѓи библиотеки (Clock, Blob клиент…) се креираат со @Configuration + @Bean.
+- Важните позадински задачи одат преку outbox + @Scheduled, не @Async (@Async ја губи задачата ако апликацијата падне).
+- JPA за обичен CRUD, JdbcClient со SQL за посебните барања; @Transactional на ниво на сервис; контролерите враќаат DTO records, никогаш ентитети.
+
+## Learning
+
+- Кога првпат воведуваш некој од овие поими (DI, @Bean, @Scheduled, @Transactional, JPA наспроти JDBC, релации, HTTP методи и статуси), објасни ми го во 3 до 4 реченици и кажи ми како би го кажал на интервју.
+
 ## Decisions and documentation
 
 - Изворот на вистината се docs/plan.md и docs/adr/. Пред секоја поголема задача прочитај го делот од планот што се однесува на неа.
