@@ -30,19 +30,13 @@ class ArchitectureTest {
             // Remove it once the packages contain real classes.
             .allowEmptyShould(true);
 
-    // TODO (Ivo): rule 2 - core must not depend on modules.
     @ArchTest
     static final ArchRule core_must_not_depend_on_modules = noClasses()
             .that()
             .resideInAPackage("com.cenoskop.core..")
             .should()
             .dependOnClassesThat()
-            .resideInAnyPackage("com.cenoskop.modules..")
-            // The packages are still empty. Without this, ArchUnit fails because the rule matched no classes.
-            // Remove it once the packages contain real classes.
-            .allowEmptyShould(true);
-
-    // TODO (Ivo): rule 3 - modules must not depend on other modules' internals (later: only through the Facade).
+            .resideInAnyPackage("com.cenoskop.modules..");
 
     /**
      * Each module is one "slice" (catalog, receipts, ...). Slices must not depend on each other. Classes inside the
