@@ -411,7 +411,7 @@ Testcontainers и E2E се само во CI.
 
 ### CI (GitHub Actions)
 
-- Филтри по патека: `backend/` и `frontend/` имаат посебни job-ови.
+- Посебен workflow за `backend/` и за `frontend/`. Филтрите по патека се одложени: двата се пуштаат на секој PR, за задолжителните checks да не чекаат засекогаш (ADR-0008). Се враќаат кога CI ќе стане бавен.
 - Backend: Spotless check, `mvn verify` со тестовите од Чекор 7, OpenAPI + `oasdiff` наспроти `main`.
 - Frontend: typecheck, ESLint со граници на imports, Vitest, build.
 - PR кон `main`: + Playwright E2E.
