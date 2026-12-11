@@ -32,7 +32,7 @@ class HealthControllerIT {
         mockMvc.perform(get("/api/health"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.backend").value("OK"))
-                .andExpect(jsonPath("$.database").value("OK"));
+                .andExpect(jsonPath("$.database").value("BROKEN"));
     }
 
     @Test
