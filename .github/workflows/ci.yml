@@ -1,0 +1,41 @@
+# CI for the backend (docs/plan.md, step 8). Runs on every pull request and on every push to main.
+name: CI
+
+on:
+  pull_request:
+    paths:
+      - 'backend/**'
+      - '.github/workflows/ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/ci.yml'
+
+# The workflow only needs to read the code.
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the older, now useless run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest # a fresh Linux machine; Docker is already installed on it
+    timeout-minutes: 15 # a stuck build must not run for hours
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4 # download the code
+
+      - uses: actions/setup-java@v4 # install Java 25 and cache the Maven downloads
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      # spotless:check + unit tests (Surefire) + *IT tests with Testcontainers (Failsafe)
+      - run: ./mvnw -B verify
