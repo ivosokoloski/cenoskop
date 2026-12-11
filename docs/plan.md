@@ -349,7 +349,7 @@ RFC 9457 `ProblemDetail` + стабилен `code` (на пример `RECEIPT_D
 ### Правила
 
 - Секој guard се проверува така што еднаш намерно се натера да падне.
-- 80% покриеност (JaCoCo) само за домен-пакетите.
+- Праг за покриеност (JaCoCo, 80% за домен-пакетите) е одложен; можеби на крајот (ADR-0007).
 - Тест податоци преку builder-и, без заеднички податоци меѓу тестовите.
 - Живиот сајт не е тест во CI: ако собирањето врати 0 редови или други колони, тоа е аларм од `scrape_run`.
 
@@ -368,7 +368,7 @@ RFC 9457 `ProblemDetail` + стабилен `code` (на пример `RECEIPT_D
 | TDD | само за домен-логиката |
 | База во тестови | вистински Postgres (Testcontainers), не H2 |
 | Парсери | на зачувани страници; живиот сајт е аларм, не тест |
-| Покриеност | 80% само за домен-пакетите |
+| Покриеност | праг одложен, можеби на крајот (ADR-0007) |
 | E2E | 3–5 текови, desktop + мобилен, лажен LLM |
 
 ## Чекор 8 — Работен тек и алатки
@@ -412,7 +412,7 @@ Testcontainers и E2E се само во CI.
 ### CI (GitHub Actions)
 
 - Филтри по патека: `backend/` и `frontend/` имаат посебни job-ови.
-- Backend: Spotless check, `mvn verify` со тестовите од Чекор 7, JaCoCo праг, OpenAPI + `oasdiff` наспроти `main`.
+- Backend: Spotless check, `mvn verify` со тестовите од Чекор 7, OpenAPI + `oasdiff` наспроти `main`.
 - Frontend: typecheck, ESLint со граници на imports, Vitest, build.
 - PR кон `main`: + Playwright E2E.
 - Неделно: OWASP dependency-check. Renovate ги ажурира зависностите со групирани PR-и.
