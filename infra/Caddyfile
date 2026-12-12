@@ -1,0 +1,16 @@
+# Front door of the demo (docs/plan.md, step 9). Only Caddy is reachable from outside.
+# Plain HTTP on port 80 for now; HTTPS is added with the domain on Azure.
+:80 {
+	# API requests go to the backend container ("app" is its compose service name).
+	handle /api/* {
+		reverse_proxy app:8080
+	}
+
+	# Everything else is a file of the frontend.
+	handle {
+		root * /usr/share/caddy
+		# Unknown paths get index.html, so that client-side routes survive a refresh.
+		try_files {path} /index.html
+		file_server
+	}
+}

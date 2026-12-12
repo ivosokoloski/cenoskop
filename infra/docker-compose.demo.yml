@@ -1,0 +1,58 @@
+name: cenoskop-demo
+services:
+ 
+
+  postgres:
+    # Postgres with the pgvector extension already installed (decision 15).
+    # Pin the major version: "latest" could change the data format under our feet.
+    image: pgvector/pgvector:pg18
+
+    environment:
+      # Local-only credentials. Real secrets never go into git (Key Vault on Azure).
+      POSTGRES_DB: cenoskop
+      POSTGRES_USER: cenoskop
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+    volumes:
+      # Named volume: data survives `docker compose down` (but not `down -v`).
+      # Since Postgres 18 the mount point is /var/lib/postgresql, not .../data.
+      - postgres-data:/var/lib/postgresql
+
+    healthcheck:
+      # "Container started" is not "database ready". Others can wait for this check.
+      test: ['CMD-SHELL', 'pg_isready -U cenoskop -d cenoskop']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    # The main application, built from the local source code.
+    build:
+      context: ../backend
+
+    environment:
+      # Local-only credentials. Real secrets never go into git (Key Vault on Azure).
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cenoskop
+      SPRING_DATASOURCE_USERNAME: cenoskop
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  
+
+  caddy:
+    # The web server, built from the local source code.
+    build:
+      context: ../frontend
+    
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+
+    ports:
+      - '80:80'
+
+
+volumes:
+  postgres-data:
+

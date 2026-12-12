@@ -89,6 +89,12 @@ pnpm install
 pnpm dev
 ```
 
+Or run the whole application in containers, the way the demo will run (Caddy, backend, Postgres) and open http://localhost:
+
+```bash
+DB_PASSWORD=choose-one docker compose -f infra/docker-compose.demo.yml up -d --build --wait
+```
+
 Tests:
 
 ```bash
