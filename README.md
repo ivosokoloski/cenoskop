@@ -18,8 +18,8 @@ Did the store charge what it published that day? What would the same basket cost
 > **Last updated: December 2026.** This section is updated at the end of every month.
 
 ```
-Overall   ███░░░░░░░░░░░░░░░░░   ~7 %
-Current   M0 · Skeleton  █████████████░░░░░░░   ~70 %
+Overall   ██░░░░░░░░░░░░░░░░░░   ~8 %
+Current   M0 · Skeleton  ████████████████░░░░   ~80 %
 ```
 
 | Milestone | What works when it is done                                                        | Status         |
@@ -34,8 +34,7 @@ Current   M0 · Skeleton  █████████████░░░░░
 
 Target for the M3 gate: February–March 2027 (a soft target; earlier is a bonus).
 The percentages are my own estimate, not a measurement. The milestone weights are M0 10 %, M1 15 %, M2 25 %, M3 20 %, M4 to M6 10 % each.
-
-
+M0 is split into five equal parts: A repo rules and git hooks, B backend skeleton, C frontend, D CI and protected `main`, E Azure and deploy. A to D are done.
 
 ## What it does
 
@@ -55,12 +54,13 @@ A verdict is deliberately strict: **"OVERPAID"** is shown only when the match is
 | -------------- | --------------------------------------------------------------------------------------- | ------------ |
 | Backend        | Java 25, Spring Boot 4.2, Spring Data JPA, JdbcClient, Flyway, Actuator, springdoc       | ✅ in repo   |
 | Database       | PostgreSQL 18 + `pgvector`, `pg_trgm`, `btree_gist`                                      | ✅ in repo   |
-| Frontend       | React 19, TypeScript, Vite, pnpm, Vitest + Testing Library                               | ✅ in repo   |
+| Frontend       | React 19, TypeScript, Vite, pnpm, Vitest + Testing Library + MSW (fake backend in tests)| ✅ in repo   |
 | Frontend (next)| TanStack Query + Router, React Hook Form + zod, Tailwind + shadcn/ui, i18n (MK + EN)     | ⏳ planned   |
 | Tests          | JUnit 5, AssertJ, Testcontainers (real Postgres), ArchUnit, MockMvc, Awaitility, Playwright | ✅ / ⏳     |
 | Quality        | Spotless (palantir-java-format), ESLint + import boundaries, commitlint, husky           | ✅ in repo   |
 | CI             | GitHub Actions, `main` protected: pull request + green checks only                       | ✅ in repo   |
 | Local          | Docker Compose: Postgres + pgvector, Azurite (local Blob Storage)                        | ✅ in repo   |
+| Images         | Multi-stage Dockerfiles (backend JRE, frontend Caddy), built for `arm64`                 | ✅ in repo   |
 | Cloud          | Azure VM (ARM) + Docker Compose + Caddy, Blob Storage, Key Vault                         | ⏳ planned   |
 | Deploy         | GHCR + GitHub Actions + OIDC (no stored keys) + Run Command (no SSH)                     | ⏳ planned   |
 | AI             | LLM for reading receipts and choosing among candidates; embeddings in M5                 | ⏳ planned   |
@@ -121,6 +121,7 @@ docs/       plan.md (the single source of truth, in Macedonian), adr/ (decisions
 | [0007](docs/adr/0007-openapi-and-no-coverage-gate.md)            | OpenAPI with springdoc; coverage gate postponed    |
 | [0008](docs/adr/0008-ci-github-actions.md)                       | CI with GitHub Actions                             |
 | [0009](docs/adr/0009-frontend-boundaries-eslint.md)              | Frontend import boundaries                         |
+| [0010](docs/adr/0010-container-images.md)                        | Container images                                   |
 
 ## Author
 
