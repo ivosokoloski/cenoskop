@@ -1,7 +1,7 @@
 # Backend image (docs/plan.md, step 9). Two stages: a big one that builds, a small one that runs.
 
 # 1) Build. $BUILDPLATFORM = the machine doing the build: the jar is the same for every CPU,
-#    so there is no need to run Maven under slow ARM emulation.
+#    so there is no need to run Maven under slow CPU emulation.
 FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jdk AS build
 WORKDIR /workspace
 

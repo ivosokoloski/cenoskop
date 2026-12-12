@@ -79,6 +79,7 @@ Nov 28, 2026 · @Ivo
 
 | # | Одлука | Причина |
 | --- | --- | --- |
+| 17 | Azure регион Denmark East и x64 машина B2ats v2 наместо ARM (ADR-0011) | Политиката на претплатата не дозволува West Europe, а ARM машината не е достапна |
 | 16 | Рачното поставување на Azure се запишува како `az` скрипта во `infra/` за повторување (M0) | Инфраструктурата да може да се обнови без паметење |
 | 15 | Testcontainers и docker-compose користат image `pgvector/pgvector:pg18` (ADR-0004) | Екстензијата `vector` не е во обичниот `postgres` image; Flyway е проверен до Postgres 18 |
 | 14 | Работиш на Windows: Docker Desktop со WSL2, мали commit-и, никогаш `--no-verify` | Лекција 2 од reuse-bundle: Testcontainers бара Docker; lint-staged паѓа со многу датотеки |
@@ -451,14 +452,14 @@ GitHub Issues + Project табла по етапа (M0–M6). Секој issue �
 | --- | --- |
 | Локално | `docker compose up`: Postgres + pgvector, Azurite (локален Blob Storage) |
 | CI | GitHub Actions + Testcontainers |
-| Демо | Azure VM во `rg-cenoskop` (регионот на таа група) |
+| Демо | Azure VM во `rg-cenoskop`, регион Denmark East (ADR-0011) |
 
 Посебна staging средина нема: CI и E2E ја вршат таа работа.
 
 ### Демо машината
 
 ```
-Azure VM B2pts v2 (ARM, бесплатна 750 часа/месец првите 12 месеци)
+Azure VM B2ats v2 (x64, 1 GB, бесплатна 750 часа/месец првите 12 месеци)
 └─ docker compose
    ├─ caddy      HTTPS, сервира frontend + /api → app
    ├─ app        Spring Boot (profile: api,worker), ограничена меморија
@@ -469,7 +470,7 @@ Blob Storage: слики (бришење по 30 дена) + ноќни backup-�
 - Машината има околу 1 GB RAM: Java со ограничен heap, мал кеш за Postgres и swap датотека. Ако не е доволно, поголема машина се плаќа од кредитите.
 - Еден домен за frontend и `/api`, па сесискиот cookie работи без CORS.
 - Ноќен `pg_dump` во Blob Storage; враќањето се пробува еднаш, намерно.
-- Image-ите се градат за `arm64`.
+- Image-ите се градат за `amd64` (x64), ADR-0011.
 
 ### Deploy
 
@@ -520,7 +521,7 @@ Compose, Caddy, Postgres и backup се исти на секој облак. С�
 | Одлука | Избор |
 | --- | --- |
 | Облак | Azure for Students (без картичка); AWS кредитите остануваат за предметот |
-| Машина | B2pts v2 (ARM) + Docker Compose |
+| Машина | B2ats v2 (x64) во Denmark East + Docker Compose (ADR-0011) |
 | База | Postgres во контејнер + ноќни backup-и во Blob Storage |
 | Домен | еден домен, Caddy сервира frontend и `/api` |
 | Deploy | GHCR + GitHub Actions + OIDC + Run Command, без SSH |

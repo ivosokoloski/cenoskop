@@ -60,8 +60,8 @@ A verdict is deliberately strict: **"OVERPAID"** is shown only when the match is
 | Quality        | Spotless (palantir-java-format), ESLint + import boundaries, commitlint, husky           | ✅ in repo   |
 | CI             | GitHub Actions, `main` protected: pull request + green checks only                       | ✅ in repo   |
 | Local          | Docker Compose: Postgres + pgvector, Azurite (local Blob Storage)                        | ✅ in repo   |
-| Images         | Multi-stage Dockerfiles (backend JRE, frontend Caddy), built for `arm64`                 | ✅ in repo   |
-| Cloud          | Azure VM (ARM) + Docker Compose + Caddy, Blob Storage, Key Vault                         | ⏳ planned   |
+| Images         | Multi-stage Dockerfiles (backend JRE, frontend Caddy), built for `amd64` | ✅ in repo   |
+| Cloud          | Azure VM (x64) + Docker Compose + Caddy, Blob Storage, Key Vault                         | 🔨 created, not deployed yet |
 | Deploy         | GHCR + GitHub Actions + OIDC (no stored keys) + Run Command (no SSH)                     | ⏳ planned   |
 | AI             | LLM for reading receipts and choosing among candidates; embeddings in M5                 | ⏳ planned   |
 
@@ -128,6 +128,7 @@ docs/       plan.md (the single source of truth, in Macedonian), adr/ (decisions
 | [0008](docs/adr/0008-ci-github-actions.md)                       | CI with GitHub Actions                             |
 | [0009](docs/adr/0009-frontend-boundaries-eslint.md)              | Frontend import boundaries                         |
 | [0010](docs/adr/0010-container-images.md)                        | Container images                                   |
+| [0011](docs/adr/0011-azure-region-and-vm-size.md)                  | Azure region and VM size                           |
 
 ## Author
 
