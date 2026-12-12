@@ -1,0 +1,3 @@
+# Not sent to Docker when building the image.
+node_modules/
+dist/
