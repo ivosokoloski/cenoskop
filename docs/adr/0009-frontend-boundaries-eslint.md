@@ -16,6 +16,7 @@ The plan splits `frontend/src` into `app/`, `features/`, `shared/` and `test/`, 
   - `app` -> `shared`, `app`, and a feature **only through its `index.ts(x)`**;
   - `feature` -> `shared`, and another feature **only through its `index.ts(x)`** (imports inside the same feature are always fine);
   - `shared` -> `shared` only (it never knows about features or the app);
+  - a test file (`*.test.ts(x)`, wherever it lives) -> `src/test` (MSW server and handlers), and nothing else new; other files may not import `src/test`;
   - `test` -> anything.
 - The resolver gets `.ts`, `.tsx` and `.js` extensions (`import/resolver` node), otherwise imports without an extension are not resolved and the rule silently sees nothing.
 - The guard was proven by breaking it on purpose: a deep import into another feature and an import from `shared` into a feature both fail `pnpm lint`.

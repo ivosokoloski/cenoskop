@@ -32,6 +32,7 @@ export default defineConfig([
         { type: 'shared', pattern: 'src/shared' },
         { type: 'test', pattern: 'src/test' },
       ],
+      'boundaries/files': [{ pattern: '**/*.test.{ts,tsx}', category: 'test' }],
     },
     rules: {
       'boundaries/dependencies': [
@@ -62,6 +63,11 @@ export default defineConfig([
             {
               from: { element: { type: 'shared' } },
               allow: { to: { element: { type: 'shared' } } },
+            },
+            // a test file (*.test.ts(x)), wherever it lives, may use the shared test helpers
+            {
+              from: { file: { categories: 'test' } },
+              allow: { to: { element: { type: 'test' } } },
             },
             // test helpers may use anything
             {
