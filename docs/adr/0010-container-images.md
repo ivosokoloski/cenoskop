@@ -1,6 +1,6 @@
 # ADR-0010: Container images with multi-stage Dockerfiles
 
-- Status: accepted
+- Status: accepted; the `arm64` target is replaced by `amd64` (ADR-0011)
 - Date: 2026-12-12
 - Plan reference: `docs/plan.md`, step 9 (Deploy)
 
