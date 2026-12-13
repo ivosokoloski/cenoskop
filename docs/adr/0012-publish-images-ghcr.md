@@ -20,7 +20,7 @@ The demo VM has about 1 GB of memory, too little to build a Java application. Th
 ## Consequences
 
 - The server only downloads images.
-- A new GHCR package is private by default. How the server gets read access (public package or a token) is decided with the deploy step.
+- Both packages came out public (checked with an anonymous pull after the first publish), so the server needs no registry token.
 - Both images are rebuilt on every merge, also when only docs change; the cache keeps this short (same choice as ADR-0008).
 
 ## Alternatives considered

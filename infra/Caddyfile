@@ -1,6 +1,6 @@
 # Front door of the demo (docs/plan.md, step 9). Only Caddy is reachable from outside.
-# Plain HTTP on port 80 for now; HTTPS is added with the domain on Azure.
-:80 {
+# SITE_ADDRESS comes from the compose file: ":80" for plain HTTP, or a host name for automatic HTTPS.
+{$SITE_ADDRESS::80} {
 	# API requests go to the backend container ("app" is its compose service name).
 	handle /api/* {
 		reverse_proxy app:8080
