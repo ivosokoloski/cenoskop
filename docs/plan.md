@@ -477,7 +477,7 @@ Blob Storage: слики (бришење по 30 дена) + ноќни backup-�
 1. Merge во `main` → GitHub Actions ги гради image-ите и ги праќа во GHCR.
 2. Actions се најавува во Azure преку OIDC (federated credentials), со краткотрајни права и без чувани клучеви.
 3. Преку Azure Run Command се пушта `docker compose pull && up -d`; нема отворен SSH порт.
-4. Smoke test `GET /actuator/health`; ако падне, се враќа претходниот image tag.
+4. Smoke test `GET /actuator/health`; ако падне, се враќа претходниот image tag. Враќањето е одложено: засега job-от само паѓа; се прави кога ќе има видлива разлика меѓу верзиите (ADR-0014).
 
 За рачен терминал на машината: Tailscale (бесплатен), па порт 22 останува затворен.
 
