@@ -21,12 +21,12 @@ Did the store charge what it published that day? What would the same basket cost
 
 ```
 Overall   ██░░░░░░░░░░░░░░░░░░   ~10 %
-Current   M0 · Skeleton  ███████████████████░   ~95 %
+Current   M1 · Price collector  ░░░░░░░░░░░░░░░░░░░░    0 %
 ```
 
 | Milestone | What works when it is done                                                        | Status         |
 | --------- | --------------------------------------------------------------------------------- | -------------- |
-| **M0**    | **Skeleton:** monorepo, CI, tests, local environment, first deploy to Azure       | 🔨 in progress |
+| **M0**    | **Skeleton:** monorepo, CI, tests, local environment, first deploy to Azure       | ✅ done        |
 | M1        | **Price collector:** daily scraping of official price lists, price history        | ⏳ planned     |
 | M2        | **Receipts:** log in, photograph a receipt, AI reads the items, user can correct  | ⏳ planned     |
 | M3        | **Matching + verdict:** "paid vs. published" report. _Interview-ready gate_       | ⏳ planned     |
@@ -36,7 +36,7 @@ Current   M0 · Skeleton  ██████████████████
 
 Target for the M3 gate: February–March 2027 (a soft target; earlier is a bonus).
 The percentages are my own estimate, not a measurement. The milestone weights are M0 10 %, M1 15 %, M2 25 %, M3 20 %, M4 to M6 10 % each.
-M0 is split into five equal parts: A repo rules and git hooks, B backend skeleton, C frontend, D CI and protected `main`, E Azure and deploy. A to D are done; in E the demo is live and deploys by itself on merge; rollback check is left.
+M0 is complete: the demo deploys by itself on every merge, a failing test blocks the pull request, and only ports 80 and 443 are open.
 
 ## What it does
 

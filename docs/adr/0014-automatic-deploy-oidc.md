@@ -23,6 +23,7 @@ The plan says a merge to `main` reaches the demo by itself, without stored keys 
 - Run Command runs as root, so this identity has full control inside the VM. It cannot delete or resize the machine.
 - The role could be narrowed from the resource group to the single VM.
 - Every merge to `main` deploys, also when only documents change.
+- Going back to the previous version after a failed smoke test is **not** built yet (plan, step 9). A failed deploy only turns the job red. It will be added as a manual rollback workflow when versions differ visibly.
 
 ## Alternatives considered
 
