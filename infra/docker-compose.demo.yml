@@ -1,11 +1,12 @@
+# The demo (docs/plan.md, step 9). Locally it builds from source (--build);
+# on the server it pulls the images published to GHCR (--no-build).
 name: cenoskop-demo
 services:
- 
-
   postgres:
     # Postgres with the pgvector extension already installed (decision 15).
     # Pin the major version: "latest" could change the data format under our feet.
     image: pgvector/pgvector:pg18
+    restart: unless-stopped
 
     environment:
       # Local-only credentials. Real secrets never go into git (Key Vault on Azure).
@@ -26,33 +27,44 @@ services:
       retries: 10
 
   app:
-    # The main application, built from the local source code.
+    # The main application. IMAGE_TAG picks a build (a commit SHA) to roll back to.
+    image: ghcr.io/ivosokoloski/cenoskop-backend:${IMAGE_TAG:-latest}
     build:
       context: ../backend
+    restart: unless-stopped
 
     environment:
       # Local-only credentials. Real secrets never go into git (Key Vault on Azure).
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cenoskop
       SPRING_DATASOURCE_USERNAME: cenoskop
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      # The server has about 1 GB of memory, so the Java heap is limited.
+      JAVA_TOOL_OPTIONS: -Xmx384m
     depends_on:
       postgres:
         condition: service_healthy
 
-  
-
   caddy:
-    # The web server, built from the local source code.
+    # The web server with the built frontend. The only service reachable from outside.
+    image: ghcr.io/ivosokoloski/cenoskop-frontend:${IMAGE_TAG:-latest}
     build:
       context: ../frontend
-    
+    restart: unless-stopped
+
+    environment:
+      # ":80" = plain HTTP (local). A host name makes Caddy get an HTTPS certificate.
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Certificates survive restarts, so they are not requested again every time.
+      - caddy-data:/data
 
     ports:
       - '80:80'
-
+      - '443:443'
 
 volumes:
   postgres-data:
+  caddy-data:
 
