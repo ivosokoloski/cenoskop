@@ -4,6 +4,11 @@
 # Never add `set -x` here: it would print the password.
 set -euo pipefail
 
+# Run Command passes parameters as arguments, for example: IMAGE_TAG=<sha> REF=<sha>
+for arg in "$@"; do
+  case "$arg" in IMAGE_TAG=* | REF=*) export "${arg?}" ;; esac
+done
+
 SITE_ADDRESS="${SITE_ADDRESS:-9.205.252.229.sslip.io}"
 REF="${REF:-main}"                     # git branch or commit the two config files come from
 export IMAGE_TAG="${IMAGE_TAG:-latest}" # a commit SHA here goes back to an older build
@@ -32,3 +37,6 @@ docker compose -f docker-compose.demo.yml up -d --no-build --wait --wait-timeout
 curl -fsS --retry 20 --retry-delay 5 --retry-all-errors "https://$SITE_ADDRESS/api/health"
 echo
 docker compose -f docker-compose.demo.yml ps --format 'table {{.Service}}\t{{.Status}}'
+
+# Run Command reports success even when the script fails, so the workflow looks for this line.
+echo "DEPLOY_OK $IMAGE_TAG"
