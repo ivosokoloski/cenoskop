@@ -12,14 +12,16 @@ Did the store charge what it published that day? What would the same basket cost
 
 ---
 
+**Live demo:** https://9.205.252.229.sslip.io (for now it only shows that the backend and the database are up)
+
 ## Project status
 
 > A portfolio project, built in the open, one small pull request at a time.
 > **Last updated: December 2026.** This section is updated at the end of every month.
 
 ```
-Overall   ██░░░░░░░░░░░░░░░░░░   ~8 %
-Current   M0 · Skeleton  ████████████████░░░░   ~80 %
+Overall   ██░░░░░░░░░░░░░░░░░░   ~9 %
+Current   M0 · Skeleton  ██████████████████░░   ~90 %
 ```
 
 | Milestone | What works when it is done                                                        | Status         |
@@ -34,7 +36,7 @@ Current   M0 · Skeleton  ████████████████░░
 
 Target for the M3 gate: February–March 2027 (a soft target; earlier is a bonus).
 The percentages are my own estimate, not a measurement. The milestone weights are M0 10 %, M1 15 %, M2 25 %, M3 20 %, M4 to M6 10 % each.
-M0 is split into five equal parts: A repo rules and git hooks, B backend skeleton, C frontend, D CI and protected `main`, E Azure and deploy. A to D are done.
+M0 is split into five equal parts: A repo rules and git hooks, B backend skeleton, C frontend, D CI and protected `main`, E Azure and deploy. A to D are done; in E the demo is live and the automatic deploy is left.
 
 ## What it does
 
@@ -61,8 +63,8 @@ A verdict is deliberately strict: **"OVERPAID"** is shown only when the match is
 | CI             | GitHub Actions, `main` protected: pull request + green checks only                       | ✅ in repo   |
 | Local          | Docker Compose: Postgres + pgvector, Azurite (local Blob Storage)                        | ✅ in repo   |
 | Images         | Multi-stage Dockerfiles (backend JRE, frontend Caddy), built for `amd64` | ✅ in repo   |
-| Cloud          | Azure VM (x64) + Docker Compose + Caddy, Blob Storage, Key Vault                         | 🔨 created, not deployed yet |
-| Deploy         | GHCR + GitHub Actions + OIDC (no stored keys) + Run Command (no SSH)                     | 🔨 images published to GHCR |
+| Cloud          | Azure VM (x64) + Docker Compose + Caddy, Blob Storage, Key Vault                         | ✅ running   |
+| Deploy         | GHCR + GitHub Actions + OIDC (no stored keys) + Run Command (no SSH)                     | 🔨 by script, automation next |
 | AI             | LLM for reading receipts and choosing among candidates; embeddings in M5                 | ⏳ planned   |
 
 ## Engineering practices
@@ -130,6 +132,7 @@ docs/       plan.md (the single source of truth, in Macedonian), adr/ (decisions
 | [0010](docs/adr/0010-container-images.md)                        | Container images                                   |
 | [0011](docs/adr/0011-azure-region-and-vm-size.md)                  | Azure region and VM size                           |
 | [0012](docs/adr/0012-publish-images-ghcr.md)                      | Publishing images to GHCR                          |
+| [0013](docs/adr/0013-deploy-script-run-command.md)                  | Deploy script through Run Command                  |
 
 ## Author
 
