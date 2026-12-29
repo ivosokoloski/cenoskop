@@ -20,14 +20,14 @@ Did the store charge what it published that day? What would the same basket cost
 > **Last updated: December 2026.** This section is updated at the end of every month.
 
 ```
-Overall   ██░░░░░░░░░░░░░░░░░░   ~10 %
-Current   M1 · Price collector  ░░░░░░░░░░░░░░░░░░░░    0 %
+Overall   ██░░░░░░░░░░░░░░░░░░   ~11 %
+Current   M1 · Price collector  ██░░░░░░░░░░░░░░░░░░  ~10 %
 ```
 
 | Milestone | What works when it is done                                                        | Status         |
 | --------- | --------------------------------------------------------------------------------- | -------------- |
 | **M0**    | **Skeleton:** monorepo, CI, tests, local environment, first deploy to Azure       | ✅ done        |
-| M1        | **Price collector:** daily scraping of official price lists, price history        | ⏳ planned     |
+| M1        | **Price collector:** daily scraping of official price lists, price history        | 🚧 in progress |
 | M2        | **Receipts:** log in, photograph a receipt, AI reads the items, user can correct  | ⏳ planned     |
 | M3        | **Matching + verdict:** "paid vs. published" report. _Interview-ready gate_       | ⏳ planned     |
 | M4        | More chains, basket comparison, personal inflation, desktop analysis              | ⏳ planned     |
@@ -37,6 +37,7 @@ Current   M1 · Price collector  ░░░░░░░░░░░░░░░�
 Target for the M3 gate: February–March 2027 (a soft target; earlier is a bonus).
 The percentages are my own estimate, not a measurement. The milestone weights are M0 10 %, M1 15 %, M2 25 %, M3 20 %, M4 to M6 10 % each.
 M0 is complete: the demo deploys by itself on every merge, a failing test blocks the pull request, and only ports 80 and 443 are open.
+M1 so far: the catalog tables, where the database itself rejects overlapping price periods. Scraping is next.
 
 ## What it does
 
@@ -134,6 +135,7 @@ docs/       plan.md (the single source of truth, in Macedonian), adr/ (decisions
 | [0012](docs/adr/0012-publish-images-ghcr.md)                      | Publishing images to GHCR                          |
 | [0013](docs/adr/0013-deploy-script-run-command.md)                  | Deploy script through Run Command                  |
 | [0014](docs/adr/0014-automatic-deploy-oidc.md)                        | Automatic deploy with OIDC                         |
+| [0015](docs/adr/0015-catalog-prices.md)                               | Which prices a price period stores                 |
 
 ## Author
 
