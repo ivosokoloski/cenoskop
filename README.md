@@ -37,7 +37,7 @@ Current   M1 · Price collector  ██░░░░░░░░░░░░░�
 Target for the M3 gate: February–March 2027 (a soft target; earlier is a bonus).
 The percentages are my own estimate, not a measurement. The milestone weights are M0 10 %, M1 15 %, M2 25 %, M3 20 %, M4 to M6 10 % each.
 M0 is complete: the demo deploys by itself on every merge, a failing test blocks the pull request, and only ports 80 and 443 are open.
-M1 so far: the catalog tables, where the database itself rejects overlapping price periods, and the rule that starts a new period only when a price changes. Scraping is next.
+M1 so far: the catalog tables, where the database itself rejects overlapping price periods, the rule that starts a new period only when a price changes, and a parser for the Vero price list pages. Downloading and saving the prices is next.
 
 ## What it does
 
@@ -55,7 +55,7 @@ A verdict is deliberately strict: **"OVERPAID"** is shown only when the match is
 
 | Area           | Choice                                                                                  | State        |
 | -------------- | --------------------------------------------------------------------------------------- | ------------ |
-| Backend        | Java 25, Spring Boot 4.2, Spring Data JPA, JdbcClient, Flyway, Actuator, springdoc       | ✅ in repo   |
+| Backend        | Java 25, Spring Boot 4.2, Spring Data JPA, JdbcClient, Flyway, Actuator, springdoc, Jsoup | ✅ in repo   |
 | Database       | PostgreSQL 18 + `pgvector`, `pg_trgm`, `btree_gist`                                      | ✅ in repo   |
 | Frontend       | React 19, TypeScript, Vite, pnpm, Vitest + Testing Library + MSW (fake backend in tests)| ✅ in repo   |
 | Frontend (next)| TanStack Query + Router, React Hook Form + zod, Tailwind + shadcn/ui, i18n (MK + EN)     | ⏳ planned   |
