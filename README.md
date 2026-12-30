@@ -37,7 +37,7 @@ Current   M1 · Price collector  ██░░░░░░░░░░░░░�
 Target for the M3 gate: February–March 2027 (a soft target; earlier is a bonus).
 The percentages are my own estimate, not a measurement. The milestone weights are M0 10 %, M1 15 %, M2 25 %, M3 20 %, M4 to M6 10 % each.
 M0 is complete: the demo deploys by itself on every merge, a failing test blocks the pull request, and only ports 80 and 443 are open.
-M1 so far: the catalog tables, where the database itself rejects overlapping price periods, the rule that starts a new period only when a price changes, and a parser for the Vero price list pages. Downloading and saving the prices is next.
+M1 so far: the catalog tables, where the database itself rejects overlapping price periods, the rule that starts a new period only when a price changes, a parser for the Vero price list pages, and the rule that leaves out products whose price is ambiguous. Downloading and saving the prices is next.
 
 ## What it does
 
@@ -136,6 +136,7 @@ docs/       plan.md (the single source of truth, in Macedonian), adr/ (decisions
 | [0013](docs/adr/0013-deploy-script-run-command.md)                  | Deploy script through Run Command                  |
 | [0014](docs/adr/0014-automatic-deploy-oidc.md)                        | Automatic deploy with OIDC                         |
 | [0015](docs/adr/0015-catalog-prices.md)                               | Which prices a price period stores                 |
+| [0016](docs/adr/0016-ambiguous-product-names.md)                      | Same product name with different prices             |
 
 ## Author
 
