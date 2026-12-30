@@ -37,7 +37,7 @@ Current   M1 · Price collector  ██░░░░░░░░░░░░░�
 Target for the M3 gate: February–March 2027 (a soft target; earlier is a bonus).
 The percentages are my own estimate, not a measurement. The milestone weights are M0 10 %, M1 15 %, M2 25 %, M3 20 %, M4 to M6 10 % each.
 M0 is complete: the demo deploys by itself on every merge, a failing test blocks the pull request, and only ports 80 and 443 are open.
-M1 so far: the catalog tables, where the database itself rejects overlapping price periods. Scraping is next.
+M1 so far: the catalog tables, where the database itself rejects overlapping price periods, and the rule that starts a new period only when a price changes. Scraping is next.
 
 ## What it does
 
