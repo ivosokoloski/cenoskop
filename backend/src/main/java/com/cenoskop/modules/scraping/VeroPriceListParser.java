@@ -1,0 +1,46 @@
+package com.cenoskop.modules.scraping;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
+
+/** Reads one page of a Vero price list. It only parses HTML and never uses the network. */
+class VeroPriceListParser {
+
+    private static final int COLUMN_COUNT = 10;
+    private static final int NAME_COLUMN = 0;
+    private static final int PRICE_COLUMN = 1;
+    private static final int REGULAR_PRICE_COLUMN = 5;
+
+    List<PublishedPrice> parse(String html) {
+        Document page = Jsoup.parse(html);
+        List<PublishedPrice> prices = new ArrayList<>();
+
+        for (Element row : page.select("tr")) {
+            Elements cells = row.select("> td");
+            // The logo, the title and the header are also table rows, but not products.
+            if (cells.size() != COLUMN_COUNT) {
+                continue;
+            }
+            String name = cells.get(NAME_COLUMN).text();
+            BigDecimal price = new BigDecimal(cells.get(PRICE_COLUMN).text());
+            BigDecimal regularPrice =
+                    new BigDecimal(cells.get(REGULAR_PRICE_COLUMN).text());
+            prices.add(new PublishedPrice(name, price, regularPrice));
+        }
+        return prices;
+    }
+
+    String nextPage(String html) {
+        Document page = Jsoup.parse(html);
+        Element nextPageLink = page.selectFirst("a:contains(🠊)");
+        if (nextPageLink != null) {
+            return nextPageLink.attr("href");
+        }
+        return null;
+    }
+}
