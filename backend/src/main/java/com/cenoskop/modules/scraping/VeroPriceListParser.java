@@ -7,8 +7,10 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
+import org.springframework.stereotype.Component;
 
 /** Reads one page of a Vero price list. It only parses HTML and never uses the network. */
+@Component
 class VeroPriceListParser {
 
     private static final int COLUMN_COUNT = 10;
