@@ -10,13 +10,20 @@ import org.springframework.stereotype.Service;
 public class CatalogFacade {
 
     private final PriceListService priceLists;
+    private final StoreRepository stores;
 
-    CatalogFacade(PriceListService priceLists) {
+    CatalogFacade(PriceListService priceLists, StoreRepository stores) {
         this.priceLists = priceLists;
+        this.stores = stores;
     }
 
     /** A product as the chain published it. regularPrice may be null. */
     public record PublishedProduct(String name, BigDecimal price, BigDecimal regularPrice) {}
+
+    /** The codes of all stores of a chain, for example "89" and "91" for "vero". */
+    public List<String> storeCodes(String chainCode) {
+        return stores.findCodes(chainCode);
+    }
 
     /**
      * Saves the whole price list of one store. Products that are not in the list have no price from that day on.

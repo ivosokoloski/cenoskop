@@ -3,3 +3,9 @@ spring:
     name: backend
   jpa:
     open-in-view: false
+
+cenoskop:
+  collection:
+    # When to collect the prices. "-" means never, so tests and local runs do not touch the real sites.
+    # The server sets COLLECTION_CRON (infra/docker-compose.demo.yml).
+    cron: ${COLLECTION_CRON:-}
