@@ -2,6 +2,7 @@ package com.cenoskop.modules.catalog;
 
 import com.cenoskop.modules.catalog.domain.Prices;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
@@ -70,6 +71,23 @@ class PricePeriodRepository {
                 .param("periodId", periodId)
                 .param("price", prices.price())
                 .param("regularPrice", prices.regularPrice())
+                .update();
+    }
+
+    /** Ends the open periods of the products that are not in today's price list (ADR-0018). */
+    void closeMissing(long storeId, List<Long> publishedProductIds, LocalDate day) {
+        jdbcClient
+                .sql("""
+                        UPDATE price_period
+                        SET valid_to = :day
+                        WHERE store_id = :storeId
+                          AND valid_to IS NULL
+                          AND valid_from < :day
+                          AND store_product_id NOT IN (:publishedProductIds)
+                        """)
+                .param("day", day)
+                .param("storeId", storeId)
+                .param("publishedProductIds", publishedProductIds)
                 .update();
     }
 }

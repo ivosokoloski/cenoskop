@@ -49,6 +49,16 @@ class AmbiguousNameRuleTest {
         assertThat(certain).isEmpty();
     }
 
+    @Test
+    void names_that_differ_only_in_case_are_ambiguous() {
+        PublishedPrice milk = published("МЛЕКО 1Л", "70", "70");
+        PublishedPrice sameMilk = published("Млеко 1л", "65", "65");
+
+        List<PublishedPrice> certain = AmbiguousNameRule.keepCertain(List.of(milk, sameMilk));
+
+        assertThat(certain).isEmpty();
+    }
+
     private static PublishedPrice published(String name, String price, String regularPrice) {
         return new PublishedPrice(name, new BigDecimal(price), new BigDecimal(regularPrice));
     }
