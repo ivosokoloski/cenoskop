@@ -1,0 +1,59 @@
+package com.cenoskop.modules.scraping;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.cenoskop.TestcontainersConfiguration;
+import com.cenoskop.modules.scraping.domain.RunStatus;
+import java.time.OffsetDateTime;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.transaction.annotation.Transactional;
+
+@Import(TestcontainersConfiguration.class)
+@SpringBootTest
+@Transactional
+class ScrapeRunRepositoryIT {
+
+    private static final OffsetDateTime HALF_PAST_TEN = OffsetDateTime.parse("2026-12-31T10:30:00+01:00");
+
+    @Autowired
+    ScrapeRunRepository runs;
+
+    @Autowired
+    JdbcClient jdbc;
+
+    @Test
+    void started_run_is_running() {
+        runs.start("vero", HALF_PAST_TEN);
+
+        assertThat(savedRuns()).containsExactly(new SavedRun("vero", "RUNNING", false, 0, 0, 0));
+    }
+
+    @Test
+    void finished_run_has_the_results() {
+        long runId = runs.start("vero", HALF_PAST_TEN);
+        runs.finish(runId, RunStatus.PARTIAL, HALF_PAST_TEN.plusHours(1), 14, 0, 100);
+
+        assertThat(savedRuns()).containsExactly(new SavedRun("vero", "PARTIAL", true, 14, 0, 100));
+    }
+
+    private record SavedRun(
+            String chainCode,
+            String status,
+            boolean finished,
+            int storesSucceeded,
+            int storesFailed,
+            int productsSaved) {}
+
+    private List<SavedRun> savedRuns() {
+        return jdbc.sql("""
+                        SELECT chain_code, status, finished_at IS NOT NULL AS finished,
+                               stores_succeeded, stores_failed, products_saved
+                        FROM scrape_run
+                        """).query(SavedRun.class).list();
+    }
+}
