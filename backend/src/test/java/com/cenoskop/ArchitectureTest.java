@@ -25,10 +25,7 @@ class ArchitectureTest {
             .resideInAPackage("com.cenoskop.shared..")
             .should()
             .dependOnClassesThat()
-            .resideInAnyPackage("com.cenoskop.core..", "com.cenoskop.modules..")
-            // The packages are still empty. Without this, ArchUnit fails because the rule matched no classes.
-            // Remove it once the packages contain real classes.
-            .allowEmptyShould(true);
+            .resideInAnyPackage("com.cenoskop.core..", "com.cenoskop.modules..");
 
     @ArchTest
     static final ArchRule core_must_not_depend_on_modules = noClasses()
