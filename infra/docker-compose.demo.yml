@@ -40,6 +40,8 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
       # The server has about 1 GB of memory, so the Java heap is limited.
       JAVA_TOOL_OPTIONS: -Xmx384m
+      # Every day at 10:30 in Skopje. By law the price lists are published by 10:00.
+      COLLECTION_CRON: '0 30 10 * * *'
     depends_on:
       postgres:
         condition: service_healthy
