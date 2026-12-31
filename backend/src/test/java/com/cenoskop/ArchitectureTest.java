@@ -1,5 +1,7 @@
 package com.cenoskop;
 
+import static com.tngtech.archunit.base.DescribedPredicate.alwaysTrue;
+import static com.tngtech.archunit.core.domain.properties.HasName.Predicates.nameMatching;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
@@ -36,13 +38,17 @@ class ArchitectureTest {
             .resideInAnyPackage("com.cenoskop.modules..");
 
     /**
-     * Each module is one "slice" (catalog, receipts, ...). Slices must not depend on each other. Classes inside the
-     * same module may use each other freely. Temporary: later, modules will be allowed to use each other through
-     * their Facade.
+     * Each module is one "slice" (catalog, receipts, ...). A module may use another one only through its Facade, and
+     * the records declared inside the Facade. Classes inside the same module may use each other freely.
      */
     @ArchTest
-    static final ArchRule modules_do_not_depend_on_each_other = slices().matching("com.cenoskop.modules.(*)..")
+    static final ArchRule modules_use_each_other_only_through_a_facade = slices().matching("com.cenoskop.modules.(*)..")
             .should()
             .notDependOnEachOther()
-            .allowEmptyShould(true);
+            .ignoreDependency(alwaysTrue(), nameMatching(".*Facade(\\$.*)?"));
+
+    /** Without this, two modules could use each other's Facade and could never be understood separately. */
+    @ArchTest
+    static final ArchRule modules_have_no_cycles =
+            slices().matching("com.cenoskop.modules.(*)..").should().beFreeOfCycles();
 }
