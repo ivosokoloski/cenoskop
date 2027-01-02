@@ -78,6 +78,65 @@ class PriceListServiceIT {
         assertThat(savedPeriods()).containsExactly(period("МЛЕКО 1Л", "65.00", DEC_1, null));
     }
 
+    @Test
+    void incomplete_price_list_changes_nothing() {
+        catalog.savePriceList(
+                "vero",
+                "89",
+                List.of(product("МЛЕКО 1Л", "65"), product("ЛЕБ 500ГР", "40"), product("СОЛ 1КГ", "30")),
+                DEC_1);
+
+        assertThatThrownBy(() -> catalog.savePriceList("vero", "89", List.of(product("МЛЕКО 1Л", "70")), DEC_2))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("Only 1 products for vero 89, expected about 3");
+        assertThat(savedPeriods())
+                .containsExactly(
+                        period("МЛЕКО 1Л", "65.00", DEC_1, null),
+                        period("ЛЕБ 500ГР", "40.00", DEC_1, null),
+                        period("СОЛ 1КГ", "30.00", DEC_1, null));
+    }
+
+    @Test
+    void only_days_with_a_saved_list_are_collected() {
+        catalog.savePriceList("vero", "89", List.of(product("МЛЕКО 1Л", "65")), DEC_1);
+        assertThatThrownBy(() -> catalog.savePriceList("vero", "89", List.of(), DEC_2));
+        catalog.savePriceList("vero", "89", List.of(product("МЛЕКО 1Л", "65")), DEC_3);
+        catalog.savePriceList("vero", "89", List.of(product("МЛЕКО 1Л", "65")), DEC_3);
+
+        assertThat(collectedDays()).containsExactly(DEC_1, DEC_3);
+    }
+
+    @Test
+    void product_that_was_missing_for_weeks_returns_with_todays_price() {
+        LocalDate dec30 = LocalDate.of(2026, 12, 30);
+        catalog.savePriceList("vero", "89", List.of(product("МЛЕКО 1Л", "65"), product("ЛЕБ 500ГР", "40")), DEC_1);
+        catalog.savePriceList("vero", "89", List.of(product("МЛЕКО 1Л", "65")), DEC_2);
+        catalog.savePriceList("vero", "89", List.of(product("МЛЕКО 1Л", "65")), DEC_3);
+        catalog.savePriceList("vero", "89", List.of(product("МЛЕКО 1Л", "65"), product("ЛЕБ 500ГР", "48")), dec30);
+
+        assertThat(savedPeriods())
+                .containsExactly(
+                        period("МЛЕКО 1Л", "65.00", DEC_1, null),
+                        period("ЛЕБ 500ГР", "40.00", DEC_1, DEC_2),
+                        period("ЛЕБ 500ГР", "48.00", dec30, null));
+    }
+
+    /** DEC_2 was not collected. The period stays one, and collected_day tells that we saw nothing on that day. */
+    @Test
+    void day_without_a_collection_does_not_split_a_period() {
+        catalog.savePriceList("vero", "89", List.of(product("МЛЕКО 1Л", "65")), DEC_1);
+        catalog.savePriceList("vero", "89", List.of(product("МЛЕКО 1Л", "65")), DEC_3);
+
+        assertThat(savedPeriods()).containsExactly(period("МЛЕКО 1Л", "65.00", DEC_1, null));
+        assertThat(collectedDays()).containsExactly(DEC_1, DEC_3);
+    }
+
+    private List<LocalDate> collectedDays() {
+        return jdbc.sql("SELECT day FROM collected_day ORDER BY day")
+                .query(LocalDate.class)
+                .list();
+    }
+
     private static PublishedProduct product(String name, String price) {
         return new PublishedProduct(name, new BigDecimal(price), new BigDecimal(price));
     }

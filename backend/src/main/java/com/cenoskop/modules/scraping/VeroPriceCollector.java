@@ -26,13 +26,13 @@ class VeroPriceCollector {
 
     /** Returns how many products were saved. */
     int collect(String storeCode) {
-        List<PublishedPrice> prices = reader.read(storeCode);
+        LocalDate today = LocalDate.now(clock);
+        List<PublishedPrice> prices = reader.read(storeCode, today);
 
         List<PublishedProduct> products = new ArrayList<>();
         for (PublishedPrice price : prices) {
             products.add(new PublishedProduct(price.name(), price.price(), price.regularPrice()));
         }
-        LocalDate today = LocalDate.now(clock);
         catalog.savePriceList(CHAIN_CODE, storeCode, products, today);
 
         return prices.size();

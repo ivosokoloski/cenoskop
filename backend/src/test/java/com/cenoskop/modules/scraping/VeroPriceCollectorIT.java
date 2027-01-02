@@ -50,8 +50,9 @@ class VeroPriceCollectorIT {
     @Test
     void saves_the_published_prices_with_the_date_in_skopje() {
         when(fetcher.fetch("https://pricelist.vero.com.mk/89_1.html"))
-                .thenReturn("<table><tr><td>МЛЕКО 1Л</td><td>59</td><td></td><td></td><td></td><td>65</td>"
-                        + "<td></td><td></td><td></td><td></td></tr></table>");
+                .thenReturn(
+                        "<p>Последно ажурирање: 1/1/2027 8:02</p><table><tr><td>МЛЕКО 1Л</td><td>59</td><td></td><td></td><td></td><td>65</td>"
+                                + "<td></td><td></td><td></td><td></td></tr></table>");
 
         collector.collect("89");
 
