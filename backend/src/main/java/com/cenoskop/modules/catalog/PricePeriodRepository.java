@@ -35,6 +35,20 @@ class PricePeriodRepository {
                 .optional();
     }
 
+    /** How many products have a valid price in this store now. */
+    int countOpen(long storeId) {
+        return jdbcClient
+                .sql("""
+                        SELECT count(*)
+                        FROM price_period
+                        WHERE store_id = :storeId
+                          AND valid_to IS NULL
+                        """)
+                .param("storeId", storeId)
+                .query(Integer.class)
+                .single();
+    }
+
     void start(long storeId, long storeProductId, Prices prices, LocalDate validFrom) {
         jdbcClient
                 .sql("""

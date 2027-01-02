@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -45,5 +46,11 @@ class VeroPriceListParserTest {
         String nextPage = parser.nextPage("<a href=\"89_7.html\">🠈</a>");
 
         assertThat(nextPage).isNull();
+    }
+
+    @Test
+    void reads_the_update_date() throws IOException {
+        LocalDate updatedOn = parser.updatedOn(readPage("vero-page.html"));
+        assertThat(updatedOn).isEqualTo(LocalDate.of(2026, 12, 29));
     }
 }
