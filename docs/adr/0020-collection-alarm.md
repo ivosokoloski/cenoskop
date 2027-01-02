@@ -15,17 +15,18 @@
 - The collection is a problem when:
   - there is no run today;
   - the status of the run is not `SUCCEEDED`, so one failed store is enough;
-  - fewer than 80 % of the products of the previous successful run were saved.
+  - fewer than 80 % of the normal number of products were saved. Normal is the best of the last 7 successful runs, so one bad day does not become the new normal.
 
 ## Consequences
 
 - No mail library, mail account or password is needed.
 - The alarm also works when the server or the application is down.
 - GitHub may start a scheduled workflow late, and it disables scheduled workflows in a public repository after 60 days without activity.
-- After a real, lasting drop the alarm is sent once, because the next day is compared with the lower number.
+- After a real, lasting drop the alarm is sent for about a week, until the lower number becomes normal.
 - The limit of 80 % is a first estimate. The first two days differed by 0.2 %.
 
 ## Alternatives considered
 
+- **Compare with the last successful run only:** the first version. After a bad day that still counts as successful, the next bad day looks normal.
 - **The backend sends the e-mail:** needs a library and a secret, and is silent when the server is down.
 - **Azure Monitor:** also works from outside, but adds Azure resources to create and maintain.

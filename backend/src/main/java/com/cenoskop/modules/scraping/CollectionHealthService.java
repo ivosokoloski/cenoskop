@@ -28,8 +28,8 @@ class CollectionHealthService {
         }
 
         RunSummary latest = found.get();
-        int previousProducts = runs.findPreviousProducts(CHAIN_CODE, latest.day());
-        CollectionHealth health = CollectionHealth.of(LocalDate.now(clock), latest, previousProducts);
+        int normalProducts = runs.findNormalProducts(CHAIN_CODE, latest.day());
+        CollectionHealth health = CollectionHealth.of(LocalDate.now(clock), latest, normalProducts);
         return new CollectionReport(health, latest.day(), latest.productsSaved());
     }
 }

@@ -53,13 +53,31 @@ class ScrapeRunRepositoryIT {
     }
 
     @Test
-    void previous_products_come_from_the_last_successful_run() {
+    void normal_products_ignore_runs_that_did_not_succeed() {
         saveRun(HALF_PAST_TEN.minusDays(2), RunStatus.SUCCEEDED, 1000);
         saveRun(HALF_PAST_TEN.minusDays(1), RunStatus.PARTIAL, 300);
         saveRun(HALF_PAST_TEN, RunStatus.SUCCEEDED, 950);
 
-        assertThat(runs.findPreviousProducts("vero", LocalDate.of(2026, 12, 31)))
-                .isEqualTo(1000);
+        assertThat(runs.findNormalProducts("vero", LocalDate.of(2026, 12, 31))).isEqualTo(1000);
+    }
+
+    @Test
+    void one_bad_day_does_not_become_normal() {
+        saveRun(HALF_PAST_TEN.minusDays(2), RunStatus.SUCCEEDED, 1000);
+        saveRun(HALF_PAST_TEN.minusDays(1), RunStatus.SUCCEEDED, 300);
+        saveRun(HALF_PAST_TEN, RunStatus.SUCCEEDED, 320);
+
+        assertThat(runs.findNormalProducts("vero", LocalDate.of(2026, 12, 31))).isEqualTo(1000);
+    }
+
+    @Test
+    void lasting_drop_becomes_normal_after_seven_successful_runs() {
+        saveRun(HALF_PAST_TEN.minusDays(8), RunStatus.SUCCEEDED, 1000);
+        for (int daysAgo = 7; daysAgo >= 1; daysAgo--) {
+            saveRun(HALF_PAST_TEN.minusDays(daysAgo), RunStatus.SUCCEEDED, 300);
+        }
+
+        assertThat(runs.findNormalProducts("vero", LocalDate.of(2026, 12, 31))).isEqualTo(300);
     }
 
     private void saveRun(OffsetDateTime startedAt, RunStatus status, int productsSaved) {
