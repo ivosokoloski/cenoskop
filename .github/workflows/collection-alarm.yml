@@ -1,0 +1,23 @@
+name: Collection alarm
+
+# Asks the demo every day whether today's prices were collected (ADR-0020).
+# If not, this workflow fails and GitHub sends an e-mail.
+on:
+  schedule:
+    # GitHub counts in UTC: 11:17 in Skopje in winter, 12:17 in summer. Always after the collection at 10:30.
+    - cron: '17 10 * * *'
+  workflow_dispatch: # a button to run it by hand
+
+permissions: {} # it only reads a public address
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask whether today's prices were collected
+        # Any answer other than 200, or no answer, fails this step. The retries ignore a short interruption.
+        run: |
+          curl -sS --fail-with-body --max-time 20 \
+            --retry 3 --retry-delay 30 --retry-all-errors \
+            https://9.205.252.229.sslip.io/api/health/collection
