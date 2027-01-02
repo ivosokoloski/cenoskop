@@ -1,7 +1,10 @@
 package com.cenoskop.modules.scraping;
 
 import com.cenoskop.modules.scraping.domain.RunStatus;
+import com.cenoskop.modules.scraping.domain.RunSummary;
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.Optional;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
@@ -54,5 +57,37 @@ class ScrapeRunRepository {
                 .param("storesFailed", storesFailed)
                 .param("productsSaved", productsSaved)
                 .update();
+    }
+
+    /** The newest collection of a chain; empty if there has never been one. */
+    Optional<RunSummary> findLatest(String chainCode) {
+        return jdbcClient
+                .sql("""
+                        SELECT (started_at AT TIME ZONE 'Europe/Skopje')::date AS day, status, products_saved
+                        FROM scrape_run
+                        WHERE chain_code = :chainCode
+                        ORDER BY started_at DESC
+                        LIMIT 1
+                        """)
+                .param("chainCode", chainCode)
+                .query(RunSummary.class)
+                .optional();
+    }
+
+    /** How many products the last successful collection before the given day saved; 0 if there is none. */
+    int findPreviousProducts(String chainCode, LocalDate day) {
+        return jdbcClient
+                .sql("""
+                        SELECT products_saved
+                        FROM scrape_run
+                        WHERE chain_code = :chainCode AND (started_at AT TIME ZONE 'Europe/Skopje')::date < :day AND status = 'SUCCEEDED'
+                        ORDER BY started_at DESC
+                        LIMIT 1
+                        """)
+                .param("chainCode", chainCode)
+                .param("day", day)
+                .query(Integer.class)
+                .optional()
+                .orElse(0);
     }
 }

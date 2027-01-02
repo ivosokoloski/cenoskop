@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.cenoskop.TestcontainersConfiguration;
 import com.cenoskop.modules.scraping.domain.RunStatus;
+import com.cenoskop.modules.scraping.domain.RunSummary;
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -41,6 +43,30 @@ class ScrapeRunRepositoryIT {
         assertThat(savedRuns()).containsExactly(new SavedRun("vero", "PARTIAL", true, 14, 0, 100));
     }
 
+    @Test
+    void finds_the_latest_run() {
+        saveRun(HALF_PAST_TEN.minusDays(1), RunStatus.SUCCEEDED, 1000);
+        saveRun(HALF_PAST_TEN, RunStatus.PARTIAL, 900);
+
+        assertThat(runs.findLatest("vero"))
+                .contains(new RunSummary(LocalDate.of(2026, 12, 31), RunStatus.PARTIAL, 900));
+    }
+
+    @Test
+    void previous_products_come_from_the_last_successful_run() {
+        saveRun(HALF_PAST_TEN.minusDays(2), RunStatus.SUCCEEDED, 1000);
+        saveRun(HALF_PAST_TEN.minusDays(1), RunStatus.PARTIAL, 300);
+        saveRun(HALF_PAST_TEN, RunStatus.SUCCEEDED, 950);
+
+        assertThat(runs.findPreviousProducts("vero", LocalDate.of(2026, 12, 31)))
+                .isEqualTo(1000);
+    }
+
+    private void saveRun(OffsetDateTime startedAt, RunStatus status, int productsSaved) {
+        long runId = runs.start("vero", startedAt);
+        runs.finish(runId, status, startedAt.plusMinutes(5), 14, 0, productsSaved);
+    }
+
     private record SavedRun(
             String chainCode,
             String status,
@@ -51,9 +77,9 @@ class ScrapeRunRepositoryIT {
 
     private List<SavedRun> savedRuns() {
         return jdbc.sql("""
-                        SELECT chain_code, status, finished_at IS NOT NULL AS finished,
-                               stores_succeeded, stores_failed, products_saved
-                        FROM scrape_run
-                        """).query(SavedRun.class).list();
+                SELECT chain_code, status, finished_at IS NOT NULL AS finished,
+                       stores_succeeded, stores_failed, products_saved
+                FROM scrape_run
+                """).query(SavedRun.class).list();
     }
 }
