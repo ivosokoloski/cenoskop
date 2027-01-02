@@ -74,20 +74,27 @@ class ScrapeRunRepository {
                 .optional();
     }
 
-    /** How many products the last successful collection before the given day saved; 0 if there is none. */
-    int findPreviousProducts(String chainCode, LocalDate day) {
+    /**
+     * How many products a normal collection saves: the best of the last 7 successful collections before the given day.
+     * One bad day therefore never becomes the new normal. Returns 0 if there is no successful collection yet.
+     */
+    int findNormalProducts(String chainCode, LocalDate day) {
         return jdbcClient
                 .sql("""
-                        SELECT products_saved
-                        FROM scrape_run
-                        WHERE chain_code = :chainCode AND (started_at AT TIME ZONE 'Europe/Skopje')::date < :day AND status = 'SUCCEEDED'
-                        ORDER BY started_at DESC
-                        LIMIT 1
+                        SELECT COALESCE(MAX(products_saved), 0)
+                        FROM (
+                            SELECT products_saved
+                            FROM scrape_run
+                            WHERE chain_code = :chainCode
+                              AND status = 'SUCCEEDED'
+                              AND (started_at AT TIME ZONE 'Europe/Skopje')::date < :day
+                            ORDER BY started_at DESC
+                            LIMIT 7
+                        ) AS last_successful
                         """)
                 .param("chainCode", chainCode)
                 .param("day", day)
                 .query(Integer.class)
-                .optional()
-                .orElse(0);
+                .single();
     }
 }

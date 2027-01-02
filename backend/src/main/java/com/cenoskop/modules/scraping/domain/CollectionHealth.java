@@ -11,9 +11,9 @@ public enum CollectionHealth {
 
     /**
      * @param latest the newest collection
-     * @param previousProducts how many products the successful collection before it saved
+     * @param normalProducts how many products a normal collection saves
      */
-    public static CollectionHealth of(LocalDate today, RunSummary latest, int previousProducts) {
+    public static CollectionHealth of(LocalDate today, RunSummary latest, int normalProducts) {
         // The newest collection is from another day, so today there was none.
         if (!latest.day().equals(today)) {
             return MISSING;
@@ -22,7 +22,7 @@ public enum CollectionHealth {
         if (latest.status() != RunStatus.SUCCEEDED) {
             return NOT_SUCCEEDED;
         }
-        if (latest.productsSaved() * 100 < previousProducts * 80) {
+        if (latest.productsSaved() * 100 < normalProducts * 80) {
             return TOO_FEW_PRODUCTS;
         }
 

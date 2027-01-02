@@ -30,9 +30,9 @@ class CollectionHealthServiceTest {
     }
 
     @Test
-    void compares_with_the_previous_products() {
+    void compares_with_the_normal_products() {
         when(runs.findLatest("vero")).thenReturn(Optional.of(new RunSummary(TODAY, RunStatus.SUCCEEDED, 500)));
-        when(runs.findPreviousProducts("vero", TODAY)).thenReturn(1000);
+        when(runs.findNormalProducts("vero", TODAY)).thenReturn(1000);
 
         assertThat(service.check()).isEqualTo(new CollectionReport(CollectionHealth.TOO_FEW_PRODUCTS, TODAY, 500));
     }
